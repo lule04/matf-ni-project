@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Podaci (generisu se pokretanjem notebookova)
+data/
+
+# Interni razvojni dokumenti
+_dev/
