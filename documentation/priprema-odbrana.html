@@ -1,0 +1,1093 @@
+<title>Priprema za odbranu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+:root {
+  --ground: #F7F6F3;
+  --surface: #FFFFFF;
+  --text: #2C2B30;
+  --text-muted: #6B6A70;
+  --accent: #3D5A99;
+  --accent-light: #5B7BBF;
+  --tip-bg: #EEF2F8;
+  --tip-border: #8AAAD4;
+  --code-bg: #F0EDE8;
+  --code-border: #D8D3CB;
+  --theory-bg: #FDFCFA;
+  --theory-border: #C4B5A0;
+  --heading-color: #1A1A2E;
+  --divider: #E0DDD8;
+  --tag-bg: #E8E4DE;
+  --tag-text: #5A5650;
+  --link: #3D5A99;
+  --table-header-bg: #F0EDE8;
+  --table-stripe: #FAFAF8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #1C1B1F;
+    --surface: #26252A;
+    --text: #E4E3E8;
+    --text-muted: #9C9BA0;
+    --accent: #7B9FD4;
+    --accent-light: #9AB8E4;
+    --tip-bg: #242836;
+    --tip-border: #5A7AAA;
+    --code-bg: #22212A;
+    --code-border: #3A3940;
+    --theory-bg: #23222A;
+    --theory-border: #5A5240;
+    --heading-color: #F0EFF4;
+    --divider: #3A3940;
+    --tag-bg: #35343A;
+    --tag-text: #B0AFA5;
+    --link: #7B9FD4;
+    --table-header-bg: #2A2930;
+    --table-stripe: #222128;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground: #1C1B1F;
+  --surface: #26252A;
+  --text: #E4E3E8;
+  --text-muted: #9C9BA0;
+  --accent: #7B9FD4;
+  --accent-light: #9AB8E4;
+  --tip-bg: #242836;
+  --tip-border: #5A7AAA;
+  --code-bg: #22212A;
+  --code-border: #3A3940;
+  --theory-bg: #23222A;
+  --theory-border: #5A5240;
+  --heading-color: #F0EFF4;
+  --divider: #3A3940;
+  --tag-bg: #35343A;
+  --tag-text: #B0AFA5;
+  --link: #7B9FD4;
+  --table-header-bg: #2A2930;
+  --table-stripe: #222128;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ── Header ── */
+.doc-header {
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom: 2px solid var(--divider);
+}
+
+.doc-header h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.25;
+  color: var(--heading-color);
+  margin-bottom: 8px;
+}
+
+.doc-header .subtitle {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* ── TOC ── */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin-bottom: 48px;
+}
+
+.toc-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.toc ol {
+  list-style: none;
+  counter-reset: toc-counter;
+}
+
+.toc ol li {
+  counter-increment: toc-counter;
+  margin-bottom: 6px;
+}
+
+.toc ol li a {
+  color: var(--link);
+  text-decoration: none;
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.toc ol li a::before {
+  content: "0" counter(toc-counter);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  min-width: 20px;
+}
+
+.toc ol li a:hover { text-decoration: underline; }
+
+/* ── Sections ── */
+.section {
+  margin-bottom: 56px;
+}
+
+.section-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+h2 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--heading-color);
+  margin-bottom: 16px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--heading-color);
+  margin-top: 32px;
+  margin-bottom: 12px;
+  line-height: 1.35;
+}
+
+p { margin-bottom: 14px; }
+
+strong { font-weight: 600; }
+
+a { color: var(--link); }
+
+/* ── Theory blocks ── */
+.theory {
+  background: var(--theory-bg);
+  border-left: 3px solid var(--theory-border);
+  padding: 16px 20px;
+  margin: 20px 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.theory-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--theory-border);
+  margin-bottom: 8px;
+}
+
+.theory p:last-child { margin-bottom: 0; }
+
+/* ── Code blocks ── */
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 4px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.code-block code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.code-ref {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9em;
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* ── Defense tips ── */
+.tip {
+  background: var(--tip-bg);
+  border-left: 3px solid var(--tip-border);
+  padding: 14px 18px;
+  margin: 18px 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.tip-label {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.tip p:last-child { margin-bottom: 0; }
+
+/* ── Tables ── */
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  background: var(--table-header-bg);
+  font-weight: 600;
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--divider);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--divider);
+}
+
+tr:nth-child(even) td { background: var(--table-stripe); }
+
+/* ── Tags ── */
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-right: 4px;
+}
+
+.tag-course { background: #dbeafe; color: #1e40af; }
+.tag-paper { background: #fde68a; color: #92400e; }
+.tag-own { background: #d1fae5; color: #065f46; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tag-course { background: #1e3a5f; color: #93c5fd; }
+  :root:not([data-theme="light"]) .tag-paper { background: #4a3520; color: #fcd34d; }
+  :root:not([data-theme="light"]) .tag-own { background: #1a3a2a; color: #6ee7b7; }
+}
+:root[data-theme="dark"] .tag-course { background: #1e3a5f; color: #93c5fd; }
+:root[data-theme="dark"] .tag-paper { background: #4a3520; color: #fcd34d; }
+:root[data-theme="dark"] .tag-own { background: #1a3a2a; color: #6ee7b7; }
+
+/* ── Formula ── */
+.formula {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+  text-align: center;
+  padding: 12px 0;
+  color: var(--heading-color);
+}
+
+/* ── Lists ── */
+ul, ol {
+  padding-left: 24px;
+  margin-bottom: 14px;
+}
+
+li { margin-bottom: 4px; }
+
+/* ── Pipeline diagram ── */
+.pipeline {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 24px 0;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.pipeline-step {
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 100px;
+}
+
+.pipeline-arrow {
+  color: var(--text-muted);
+  font-size: 18px;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.pipeline-step.active {
+  border-color: var(--accent);
+  background: var(--tip-bg);
+  color: var(--accent);
+}
+
+/* ── Misc ── */
+hr {
+  border: none;
+  border-top: 1px solid var(--divider);
+  margin: 40px 0;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  font-size: 13px;
+}
+</style>
+
+<div class="page">
+
+<div class="doc-header">
+  <h1>Priprema za odbranu projekta</h1>
+  <div class="subtitle">Spektralna analiza polisomnografskih signala i klasifikacija faza sna</div>
+  <div class="legend">
+    <span><span class="tag tag-course">VEZBE</span> Radjeno na kursu</span>
+    <span><span class="tag tag-paper">RAD</span> Iz literature</span>
+    <span><span class="tag tag-own">STANDARD</span> Standardna metoda</span>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-title">Sadrzaj</div>
+  <ol>
+    <li><a href="#pregled">Pregled projekta i pipeline</a></li>
+    <li><a href="#teorija">Teorijske osnove</a></li>
+    <li><a href="#nb01">Notebook 01 — Ucitavanje podataka</a></li>
+    <li><a href="#nb02">Notebook 02 — Eksplorativna analiza</a></li>
+    <li><a href="#nb03">Notebook 03 — Spektralna analiza</a></li>
+    <li><a href="#nb04">Notebook 04 — Ekstrakcija ficera</a></li>
+    <li><a href="#nb05">Notebook 05 — Klasifikacija i evaluacija</a></li>
+    <li><a href="#rezultati">Rezultati i poredjenje sa literaturom</a></li>
+    <li><a href="#pitanja">Moguca pitanja na odbrani</a></li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION 1: PREGLED -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="pregled">
+<div class="section-number">01</div>
+<h2>Pregled projekta i pipeline</h2>
+
+<p><strong>Cilj:</strong> automatska klasifikacija faza sna na osnovu EEG signala koristeci spektralnu analizu (Furijeovu transformaciju) i algoritme masinskog ucenja.</p>
+
+<p><strong>Literatura:</strong></p>
+<ul>
+  <li><strong>Kerkeni et al. (2005)</strong> — MLP + 5 RSP ficera, ~76% accuracy na 6 klasa</li>
+  <li><strong>Delimayanti et al. (2020)</strong> — SVM + visokodimenzionalni FFT ficeri, ~90.77% accuracy na 6 klasa</li>
+</ul>
+
+<p><strong>Pipeline projekta:</strong></p>
+
+<div class="pipeline">
+  <div class="pipeline-step">EEG signal<br><small>Sleep-EDF</small></div>
+  <div class="pipeline-arrow">→</div>
+  <div class="pipeline-step">Segmentacija<br><small>30s epohe</small></div>
+  <div class="pipeline-arrow">→</div>
+  <div class="pipeline-step active">FFT / Welch<br><small>Spektralna analiza</small></div>
+  <div class="pipeline-arrow">→</div>
+  <div class="pipeline-step">Ficeri<br><small>RSP, FFT, vrem.</small></div>
+  <div class="pipeline-arrow">→</div>
+  <div class="pipeline-step">Klasifikator<br><small>MLP, SVM, RF</small></div>
+  <div class="pipeline-arrow">→</div>
+  <div class="pipeline-step">Faza sna<br><small>W/S1/S2/S3/S4/REM</small></div>
+</div>
+
+<p><strong>Nas najbolji rezultat:</strong> SVM + Kombinovani ficeri (RSP + vremenski) — Accuracy <strong>0.9474</strong>, Cohen Kappa <strong>0.8886</strong> na 6 klasa.</p>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION 2: TEORIJA -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="teorija">
+<div class="section-number">02</div>
+<h2>Teorijske osnove</h2>
+
+<h3>Polisomnografija i faze sna</h3>
+
+<p><strong>Polisomnografija (PSG)</strong> je snimanje fizioloskih signala tokom spavanja: EEG (elektricna aktivnost mozga), EOG (pokreti ociju), EMG (misicna aktivnost). Mi koristimo samo EEG.</p>
+
+<p>Prema <strong>Rechtschaffen & Kales (R&K) kriterijumima</strong> iz 1968., san se deli na 6 faza. Svaka se prepoznaje po karakteristicnim talasima u EEG signalu:</p>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Faza</th><th>Opis</th><th>EEG obrazac</th><th>Dominantan opseg</th></tr>
+  <tr><td><strong>W</strong></td><td>Budnost</td><td>Alpha talasi, brza niskoamplitudna aktivnost</td><td>Alpha (8–12 Hz), Beta (16–32 Hz)</td></tr>
+  <tr><td><strong>S1</strong></td><td>Pospanost</td><td>Theta talasi, vertex ostri talasi</td><td>Theta (4–8 Hz)</td></tr>
+  <tr><td><strong>S2</strong></td><td>Lak san</td><td>Theta + vretena spavanja + K kompleksi</td><td>Theta, Sigma (12–16 Hz)</td></tr>
+  <tr><td><strong>S3</strong></td><td>Dubok san</td><td>Delta talasi (20–50% epohe)</td><td>Delta (0.5–4 Hz)</td></tr>
+  <tr><td><strong>S4</strong></td><td>Dubok san</td><td>Delta talasi (>50% epohe)</td><td>Delta (0.5–4 Hz)</td></tr>
+  <tr><td><strong>REM</strong></td><td>Brzi pokreti ociju</td><td>Mesavina Theta i Beta, testericasti talasi</td><td>Theta, Beta</td></tr>
+</table>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Zasto R&K a ne AASM?</div>
+  <p>R&K je stariji standard (1968) koji ima 6 faza. AASM (2007) je noviji i spaja S3+S4 u N3, pa ima 5 faza. Sleep-EDF dataset koristi R&K oznake, pa ih i mi koristimo. U eksperimentu sa redukcijom klasa (notebook 05) zapravo testiramo i scenario gde spojimo S3+S4, sto je ekvivalentno AASM pristupu.</p>
+</div>
+
+<h3>Diskretna Furijeova transformacija (DFT)</h3>
+
+<span class="tag tag-course">VEZBE</span> <small>Vezbe 05–07</small>
+
+<div class="theory">
+  <div class="theory-label">Teorija</div>
+  <p>DFT pretvara signal iz vremenskog u frekventni domen. Za signal x[n] duzine N:</p>
+  <p class="formula">X[k] = &Sigma; x[n] &middot; e<sup>-j2&pi;kn/N</sup>, &nbsp; k = 0, 1, ..., N-1</p>
+  <p>Rezultat je kompleksan niz. <strong>|X[k]|</strong> daje amplitudu (magnitudu) na frekvenciji f<sub>k</sub> = k &middot; f<sub>s</sub> / N.</p>
+  <p><strong>FFT</strong> (Fast Fourier Transform) je efikasan algoritam za racunanje DFT-a u O(N log N) umesto O(N&sup2;). U kodu koristimo <code>np.fft.fft()</code>.</p>
+  <p><strong>Frekventna rezolucija:</strong> &Delta;f = f<sub>s</sub> / N. Za nas: 100 Hz / 3000 = 0.0333 Hz. To znaci da mozemo da razlikujemo frekvencije na svakih ~0.03 Hz.</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Sta je FFT?</div>
+  <p>FFT je brzi algoritam za Furijeovu transformaciju. Transformise signal iz vremenskog domena (amplituda vs vreme) u frekventni domen (amplituda vs frekvencija). Koristimo ga da vidimo koje frekvencije su prisutne u EEG signalu — Delta, Theta, Alpha itd.</p>
+</div>
+
+<h3>Welch metoda za PSD</h3>
+
+<span class="tag tag-own">STANDARD</span> <small>scipy.signal.welch</small>
+
+<div class="theory">
+  <div class="theory-label">Teorija</div>
+  <p><strong>PSD (Power Spectral Density)</strong> — spektralna gustina snage — pokazuje kako je snaga signala raspodeljenja po frekvencijama.</p>
+  <p><strong>Welch metod:</strong></p>
+  <ol>
+    <li>Podeli signal na preklapajuce segmente (u kodu: <code>nperseg=256</code>, svaki segment = 256 uzoraka = 2.56 sekundi)</li>
+    <li>Primeni prozorsku funkciju (Hanning window) na svaki segment</li>
+    <li>Izracunaj FFT za svaki segment</li>
+    <li>Usrednji sve segmente</li>
+  </ol>
+  <p><strong>Zasto Welch umesto obicnog FFT?</strong> Obican FFT na jednom signalu daje suman (sikantan) spektar — jedna realizacija, puno suma. Welch usrednjava vise kratkih FFT-ova pa je procena snage glatkija i stabilnija. To je standardna metoda u obradi signala.</p>
+  <p><strong>Parametri:</strong> <code>nperseg=256</code> (duzina segmenta), <code>noverlap=128</code> (50% preklapanja). Signal od 3000 uzoraka se deli na ~22 segmenta.</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Zasto Welch a ne obican FFT?</div>
+  <p>"Obican FFT daje jednu realizaciju spektra koja je sumna. Welch metod usrednjava FFT vise kraćih segmenata signala, pa je procena spektralne snage stabilnija. To je standardna scipy funkcija — <code>signal.welch()</code>. Kerkeni u radu koristi obican FFT, ali Welch daje bolju procenu snage za iste frekventne opsege."</p>
+</div>
+
+<h3>Relativna spektralna snaga (RSP)</h3>
+
+<span class="tag tag-paper">RAD</span> <small>Kerkeni et al. (2005), formula (1)</small>
+
+<div class="theory">
+  <div class="theory-label">Teorija</div>
+  <p>RSP je kljucni ficer iz Kerkeni rada. Za svaki frekventni opseg racunamo koji udeo ukupne snage pripada tom opsegu:</p>
+  <p class="formula">RSP<sub>i</sub> = BSP<sub>i</sub> / TSP</p>
+  <p>gde je:</p>
+  <ul>
+    <li><strong>BSP<sub>i</sub></strong> (Band Spectral Power) = integral PSD-a u opsegu i (npr. Delta 0.5–4 Hz)</li>
+    <li><strong>TSP</strong> (Total Spectral Power) = integral PSD-a u celom opsegu [0.5, 32] Hz</li>
+  </ul>
+  <p>Integral se racuna trapeznom formulom (<code>np.trapezoid</code>). RSP vrednosti su izmedju 0 i 1, a suma svih 5 RSP-ova je priblizno 1 (ne tacno 1 jer opsezi ne pokrivaju ceo [0.5, 32] Hz — ima praznine izmedju 4 i 4 Hz itd., ali su bliske).</p>
+  <p><strong>Pet opsega:</strong> Delta (0.5–4), Theta (4–8), Alpha (8–12), Sigma (12–16), Beta (16–32).</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Sta znace RSP vrednosti?</div>
+  <p>"Na primer, za epohu u fazi S4 (dubok san), Delta RSP je oko 0.93 — to znaci da 93% ukupne snage EEG signala dolazi iz Delta opsega (spori talasi). Za budnost (W), Alpha i Beta su visi jer su to brzi talasi karakteristicni za svesno stanje."</p>
+</div>
+
+<h3>Cohen Kappa</h3>
+
+<span class="tag tag-own">STANDARD</span> <small>sklearn.metrics.cohen_kappa_score</small>
+
+<div class="theory">
+  <div class="theory-label">Teorija</div>
+  <p>Cohen Kappa meri slaganje izmedju pravih i predvidjenih labela, uzimajuci u obzir <strong>slucajno slaganje</strong>:</p>
+  <p class="formula">&kappa; = (p<sub>o</sub> - p<sub>e</sub>) / (1 - p<sub>e</sub>)</p>
+  <p>gde je p<sub>o</sub> = opazeno slaganje (accuracy), p<sub>e</sub> = ocekivano slucajno slaganje.</p>
+  <p><strong>Zasto je potreban?</strong> Dataset je nebalansiran — Wake ima ~70% epoha. Klasifikator koji bi sve proglasio za Wake imao bi 70% accuracy, ali kappa bi bila ~0 jer to nije bolje od slucajnog pogadjanja.</p>
+  <p><strong>Interpretacija:</strong> &lt;0.2 slab, 0.2–0.4 osrednji, 0.4–0.6 umeren, 0.6–0.8 dobar, &gt;0.8 odlican. Nas rezultat (0.89) je odlican.</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Zasto Cohen Kappa?</div>
+  <p>"Accuracy sam po sebi moze da zavara kod nebalansiranih klasa. Kod nas Wake zauzima 70% dataseta, pa visok accuracy ne znaci nuzno dobar model. Kappa to koriguje — meri koliko je model bolji od slucajnog pogadjanja. Standardna je metrika za klasifikaciju sa nebalansiranim klasama."</p>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION 3: NB01 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="nb01">
+<div class="section-number">03</div>
+<h2>Notebook 01 — Ucitavanje podataka</h2>
+
+<h3>Sta radi ovaj notebook?</h3>
+<p>Preuzima Sleep-EDF dataset sa PhysioNet-a preko <code>mne</code> biblioteke, ucitava EEG signale i anotacije faza sna, segmentira signale na 30-sekundne epohe, i cuva sve u <code>data/sleep_edf_epohe.npz</code>.</p>
+
+<h3>Dataset: Sleep-EDF</h3>
+
+<span class="tag tag-paper">RAD</span> <small>Delimayanti et al. (2020), sekcija 2.1</small>
+
+<ul>
+  <li><strong>Izvor:</strong> PhysioNet — javno dostupna platforma za medicinske signale</li>
+  <li><strong>Subjekata:</strong> koristimo 10 od ukupno 42 (podskup za efikasnost)</li>
+  <li><strong>EEG kanali:</strong> Fpz-Cz (frontalno-centralni) i Pz-Oz (parijetalno-okcipitalni)</li>
+  <li><strong>Frekvencija uzorkovanja:</strong> 100 Hz (100 uzoraka u sekundi)</li>
+  <li><strong>Epoha:</strong> 30 sekundi = 3000 uzoraka po epohi</li>
+  <li><strong>Ukupno epoha:</strong> 27,464</li>
+</ul>
+
+<h3>MNE biblioteka</h3>
+
+<span class="tag tag-own">STANDARD</span> <small>Biblioteka za rad sa EEG podacima</small>
+
+<div class="code-block">
+  <div class="code-ref">01-Uvod: celija za preuzimanje</div>
+  <code>files = mne.datasets.sleep_physionet.age.fetch_data(<br>
+  &nbsp;&nbsp;subjects=subjects, recording=[1], on_missing='warn'<br>
+  )</code>
+</div>
+
+<p><code>mne</code> se koristi samo za preuzimanje i ucitavanje dataseta. Posle toga radimo sa cistim numpy nizovima.</p>
+
+<h3>Segmentacija na epohe</h3>
+
+<div class="code-block">
+  <div class="code-ref">01-Uvod: funkcija ucitaj_snimak</div>
+  <code>events, event_id = mne.events_from_annotations(raw, event_id=MAPA_FAZA, chunk_duration=30.0)<br>
+  epochs = mne.Epochs(raw, events=events, event_id=event_id, tmin=0.0, tmax=30.0 - 1/sfreq)</code>
+</div>
+
+<p><code>mne.events_from_annotations</code> cita hipnogram (oznake faza) i pravi dogadjaje na svakih 30 sekundi. <code>mne.Epochs</code> sece signal na te segmente. Rezultat: niz oblika <strong>(27464, 2, 3000)</strong> — 27464 epoha, 2 kanala, 3000 uzoraka.</p>
+
+<h3>Distribucija klasa</h3>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Faza</th><th>Broj epoha</th><th>Procenat</th></tr>
+  <tr><td>W (Budnost)</td><td>19,311</td><td>70.3%</td></tr>
+  <tr><td>S1 (Pospanost)</td><td>764</td><td>2.8%</td></tr>
+  <tr><td>S2 (Lak san)</td><td>4,312</td><td>15.7%</td></tr>
+  <tr><td>S3 (Dubok san)</td><td>855</td><td>3.1%</td></tr>
+  <tr><td>S4 (Dubok san)</td><td>628</td><td>2.3%</td></tr>
+  <tr><td>REM</td><td>1,594</td><td>5.8%</td></tr>
+</table>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Zasto je dataset nebalansiran?</div>
+  <p>"To je prirodna distribucija — ljudi provode vecinu noci u budnom stanju (pre i posle spavanja) jer su snimci celonocni. S1 i S4 su kratke faze pa imaju najmanje epoha. Ovo se vidi i u Kerkeni radu (Table 2) i kod Delimayanti (Table 2)."</p>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION 4: NB02 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="nb02">
+<div class="section-number">04</div>
+<h2>Notebook 02 — Eksplorativna analiza</h2>
+
+<p>EDA (Exploratory Data Analysis). Analiziramo strukturu dataseta pre nego sto primenimo modele.</p>
+
+<h3>Sta je radjeno?</h3>
+<ul>
+  <li><strong>Distribucija klasa</strong> — bar chart i pie chart: potvrda nebalansiranosti</li>
+  <li><strong>Statistika signala</strong> — srednja vrednost, std, min, max po fazama: duboki san ima vece amplitude</li>
+  <li><strong>Analiza po subjektima</strong> — koliko epoha ima svaki subjekt, kako se razlikuju</li>
+  <li><strong>Boxplotovi amplituda</strong> — raspodela amplituda EEG signala po fazama</li>
+  <li><strong>Vizuelizacija epoha</strong> — prikaz vise uzastopnih epoha</li>
+</ul>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Sta si zakljucio iz EDA?</div>
+  <p>"Tri stvari: (1) Dataset je nebalansiran, Wake dominira sa 70%. (2) Duboki san (S3/S4) ima visoke amplitude u EEG signalu, budnost ima niske — sto ima smisla jer su spori Delta talasi visokoamplitudni. (3) Broj epoha varira po subjektima jer su snimci razlicite duzine."</p>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION 5: NB03 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="nb03">
+<div class="section-number">05</div>
+<h2>Notebook 03 — Spektralna analiza</h2>
+
+<p>Srz projekta. Primenjujemo Furijeovu transformaciju na EEG signale i analiziramo frekventni sadrzaj svake faze sna.</p>
+
+<h3>1. FFT jedne epohe</h3>
+
+<span class="tag tag-course">VEZBE</span>
+
+<div class="code-block">
+  <div class="code-ref">03-Spektralna analiza: FFT</div>
+  <code>fft_result = fft.fft(epoha)  # kompleksni FFT<br>
+  frekvencije = fft.fftfreq(N, d=1.0/sfreq)  # osa frekvencija<br>
+  magnitud = np.abs(fft_result[pozitivne])  # amplitudni spektar</code>
+</div>
+
+<p><code>fft.fft()</code> vraca kompleksan niz. <code>np.abs()</code> daje magnitudu (amplitudu). <code>fft.fftfreq()</code> daje frekvencije za svaki koeficijent. Gledamo samo pozitivne frekvencije (do f<sub>s</sub>/2 = 50 Hz po Nyquist-ovom teoremu).</p>
+
+<h3>2. Welch PSD</h3>
+
+<span class="tag tag-own">STANDARD</span>
+
+<div class="code-block">
+  <div class="code-ref">03-Spektralna analiza: Welch</div>
+  <code>freq_welch, psd = signal.welch(epoha, fs=sfreq, nperseg=256, noverlap=128)</code>
+</div>
+
+<p>Jedna linija koda. Vraca frekvencije i PSD (snaga po Hz). Vizuelizujemo na semilog skali (<code>ax.semilogy</code>) jer se PSD vrednosti prostiru preko vise redova velicine.</p>
+
+<h3>3. Prosecni PSD po fazama</h3>
+
+<p>Racunamo prosecni PSD za svaku fazu (uzorak od 300 epoha po fazi) i prikazujemo na istom grafiku. <strong>Kljucno zapazanje:</strong></p>
+<ul>
+  <li>S3/S4 imaju najvisu snagu u Delta opsegu (spori talasi, visoka amplituda)</li>
+  <li>W ima istaknute Alpha i Beta pikove</li>
+  <li>S2 ima pik u Sigma opsegu (vretena spavanja, 12–16 Hz)</li>
+  <li>S1 i REM su slicni — oba imaju jak Theta, sto je razlog zasto ih klasifikator cesto mesa</li>
+</ul>
+
+<h3>4. Racunanje RSP</h3>
+
+<span class="tag tag-paper">RAD</span> <small>Kerkeni et al. (2005)</small>
+
+<div class="code-block">
+  <div class="code-ref">03-Spektralna analiza: RSP funkcija</div>
+  <code>def racunaj_rsp(epoha, sfreq):<br>
+  &nbsp;&nbsp;freq, psd = signal.welch(epoha, fs=sfreq, nperseg=256, noverlap=128)<br>
+  &nbsp;&nbsp;maska_ukupno = (freq >= 0.5) & (freq <= 32)<br>
+  &nbsp;&nbsp;tsp = np.trapezoid(psd[maska_ukupno], freq[maska_ukupno])  # ukupna snaga<br>
+  &nbsp;&nbsp;for naziv, (f_min, f_max) in opsezi.items():<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;maska = (freq >= f_min) & (freq <= f_max)<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;bsp = np.trapezoid(psd[maska], freq[maska])  # snaga u opsegu<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;rsp[naziv] = bsp / tsp  # relativna snaga</code>
+</div>
+
+<p><code>np.trapezoid</code> je numericki integral (trapezna formula sa vezbi). Integralimo PSD u datom frekventnom opsegu da dobijemo snagu u tom opsegu.</p>
+
+<h3>5. RSP heatmapa — kljucni grafik</h3>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Faza</th><th>Delta</th><th>Theta</th><th>Alpha</th><th>Sigma</th><th>Beta</th></tr>
+  <tr><td><strong>W</strong></td><td>0.799</td><td>0.082</td><td>0.028</td><td>0.013</td><td>0.048</td></tr>
+  <tr><td><strong>S1</strong></td><td>0.599</td><td>0.144</td><td>0.089</td><td>0.030</td><td>0.094</td></tr>
+  <tr><td><strong>S2</strong></td><td>0.750</td><td>0.101</td><td>0.038</td><td><strong>0.056</strong></td><td>0.017</td></tr>
+  <tr><td><strong>S3</strong></td><td><strong>0.889</strong></td><td>0.057</td><td>0.018</td><td>0.013</td><td>0.005</td></tr>
+  <tr><td><strong>S4</strong></td><td><strong>0.934</strong></td><td>0.035</td><td>0.009</td><td>0.007</td><td>0.003</td></tr>
+  <tr><td><strong>REM</strong></td><td>0.665</td><td><strong>0.168</strong></td><td>0.055</td><td>0.020</td><td>0.045</td></tr>
+</table>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Kljucna zapazanja za odbranu</div>
+  <p><strong>S3/S4:</strong> Delta dominira (89–93%) jer su to spori talasi visokih amplituda. S4 ima jos visi Delta od S3 — R&K kriterijum je bas procenat Delta talasa (&gt;50% za S4 vs 20–50% za S3).<br>
+  <strong>S2:</strong> Ima istaknut Sigma (0.056) — to su vretena spavanja (sleep spindles) na 12–16 Hz, karakteristicna za S2.<br>
+  <strong>S1 vs REM:</strong> Slicni profili (visok Theta) — zato ih klasifikator cesto mesa. Ovo je poznato i u literaturi (Kerkeni, sekcija 5.2).<br>
+  <strong>W:</strong> Relativno visok Alpha i Beta — brzi talasi, svesno stanje.</p>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION 6: NB04 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="nb04">
+<div class="section-number">06</div>
+<h2>Notebook 04 — Ekstrakcija ficera</h2>
+
+<p>Konstruisemo vektore ficera za svaku epohu. Tri skupa ficera + jedan kombinovani:</p>
+
+<h3>1. RSP ficeri (10D)</h3>
+
+<span class="tag tag-paper">RAD</span> <small>Kerkeni et al. (2005)</small>
+
+<p>5 RSP vrednosti (Delta, Theta, Alpha, Sigma, Beta) &times; 2 kanala (Fpz-Cz, Pz-Oz) = <strong>10 ficera po epohi</strong>.</p>
+
+<div class="code-block">
+  <div class="code-ref">04-Ekstrakcija: RSP ficeri</div>
+  <code>rsp_fpz[i] = ekstrakcija_rsp(X[i, 0, :], sfreq)  # kanal Fpz-Cz<br>
+  rsp_pz[i] = ekstrakcija_rsp(X[i, 1, :], sfreq)   # kanal Pz-Oz<br>
+  X_rsp = np.hstack([rsp_fpz, rsp_pz])  # (27464, 10)</code>
+</div>
+
+<p>Kerkeni koristi samo 5 ficera (jedan kanal). Mi koristimo oba kanala jer Delimayanti pokazuje da kombinacija kanala poboljsava rezultate (Table 3 u Delimayanti).</p>
+
+<h3>2. FFT ficeri (3000D)</h3>
+
+<span class="tag tag-paper">RAD</span> <small>Delimayanti et al. (2020)</small>
+
+<p>Magnitude FFT koeficijenata za frekvencije 0–50 Hz. Po kanalu: 1500 ficera. Za oba kanala: <strong>3000 ficera po epohi</strong>.</p>
+
+<div class="code-block">
+  <div class="code-ref">04-Ekstrakcija: FFT ficeri</div>
+  <code>def ekstrakcija_fft_ficera(epoha, sfreq, max_freq=50):<br>
+  &nbsp;&nbsp;fft_result = fft.fft(epoha)<br>
+  &nbsp;&nbsp;frekvencije = fft.fftfreq(N, d=1.0/sfreq)<br>
+  &nbsp;&nbsp;maska = (frekvencije >= 0) & (frekvencije <= max_freq)<br>
+  &nbsp;&nbsp;return np.abs(fft_result[maska])</code>
+</div>
+
+<p>Kljucna ideja Delimayanti rada: umesto da kompresujemo spektar u 5 brojeva (RSP), zadrzavamo svih ~3000 FFT koeficijenata. Vise informacije = bolja klasifikacija.</p>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Zasto 1500 ficera po kanalu a ne 3000?</div>
+  <p>"FFT ima N/2 nezavisnih koeficijenata za realan signal (Nyquist). Signal ima 3000 uzoraka, ali nas zanima samo do 50 Hz (od mogucih 50 Hz = f_s/2), pa zadrzavamo 1500 koeficijenata. To odgovara 0–50 Hz sa rezolucijom od 0.033 Hz."</p>
+</div>
+
+<h3>3. Vremenski ficeri (18D)</h3>
+
+<span class="tag tag-own">STANDARD</span>
+
+<p>Statisticki ficeri iz vremenskog domena: mean, std, min, max, raspon, srednja apsolutna amplituda, RMS, ukupna varijacija, zero-crossing rate. Po kanalu 9 ficera &times; 2 kanala = <strong>18 ficera</strong>.</p>
+
+<h3>4. Kombinovani ficeri (28D)</h3>
+
+<p>RSP (10D) + Vremenski (18D) = <strong>28 ficera</strong>. Ovo je bio nas najbolji skup ficera.</p>
+
+<h3>5. Selekcija ficera (Random Forest importance)</h3>
+
+<span class="tag tag-paper">RAD</span> <small>Delimayanti et al. (2020), sekcija 2.3</small>
+
+<p>Koristimo Random Forest za procenu vaznosti FFT ficera (Mean Decrease in Gini). Delimayanti radi isto u svom radu. Nalaz: <strong>Delta opseg je najvazniji</strong> za klasifikaciju — sto ima smisla jer duboki san dominira u Delta frekvencijama.</p>
+
+<h3>6. PCA vizuelizacija</h3>
+
+<span class="tag tag-course">VEZBE</span> <small>Vezba 08</small>
+
+<p>PCA (Principal Component Analysis) smanjuje dimenzionalnost za vizuelizaciju. Projekcija na 2D: RSP ficeri razdvajaju S3/S4 od ostalih, ali S1/REM su pomesani. FFT ficeri daju nesto bolju separaciju.</p>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Zasto PCA?</div>
+  <p>"Koristim PCA samo za vizuelizaciju — da vidim da li se klase razdvajaju u prostoru ficera. Dve glavne komponente objasne ~60% varijanse za RSP i ~49% za FFT ficere. Na scatter plotu se vidi da S3/S4 cine kompaktan klaster, sto znaci da ih je lako klasifikovati, dok su S1 i REM pomesani."</p>
+</div>
+
+<h3>7. Train/test split i standardizacija</h3>
+
+<span class="tag tag-course">VEZBE</span>
+
+<div class="code-block">
+  <div class="code-ref">04-Ekstrakcija: split i skaliranje</div>
+  <code>X_train, X_test, y_train, y_test = train_test_split(<br>
+  &nbsp;&nbsp;X, y, test_size=0.2, random_state=42, stratify=y)<br><br>
+  scaler = StandardScaler()<br>
+  X_train_sc = scaler.fit_transform(X_train)  # fit samo na trening<br>
+  X_test_sc = scaler.transform(X_test)  # transform na test</code>
+</div>
+
+<p><strong>Stratify=y</strong> cuva proporcije klasa u oba skupa. <strong>StandardScaler</strong> normalizuje ficere na mean=0, std=1. Vazno: fit samo na trening podacima, inace bi doslo do curenja informacija (data leakage).</p>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Zasto fit samo na trening?</div>
+  <p>"Ako bi fit-ovali scaler na celom datasetu pre splita, test skup bi uticao na parametre normalizacije — a test skup treba da simulira nevidjene podatke. To se zove data leakage."</p>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION 7: NB05 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="nb05">
+<div class="section-number">07</div>
+<h2>Notebook 05 — Klasifikacija i evaluacija</h2>
+
+<h3>Klasifikatori</h3>
+
+<h3 style="margin-top:16px">MLP (Multi-Layer Perceptron)</h3>
+
+<span class="tag tag-paper">RAD</span> <small>Kerkeni et al. (2005), sekcija 3</small>
+
+<div class="theory">
+  <div class="theory-label">Teorija</div>
+  <p>MLP je feedforward neuronska mreza. Signal ide od ulaznog sloja, kroz skrivene slojeve, do izlaznog sloja. Svaki neuron primenjuje tezinsku sumu + aktivacionu funkciju. Trenira se <strong>backpropagation</strong> algoritmom — greska se propagira unazad i tezine se azuriraju gradijentnim spustom.</p>
+</div>
+
+<div class="code-block">
+  <div class="code-ref">05-Klasifikacija: MLP</div>
+  <code>MLPClassifier(<br>
+  &nbsp;&nbsp;hidden_layer_sizes=(100, 50),  # dva skrivena sloja<br>
+  &nbsp;&nbsp;max_iter=500,<br>
+  &nbsp;&nbsp;early_stopping=True,  # zaustavi kad validaciona greska prestane da opada<br>
+  &nbsp;&nbsp;validation_fraction=0.1  # 10% trening skupa za validaciju<br>
+  )</code>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Zasto (100, 50)?</div>
+  <p>"Dva skrivena sloja sa 100 i 64 neurona. Probao sam razlicite konfiguracije, ova je dala dobar balans izmedju tacnosti i brzine treniranja. Early stopping zaustavlja treniranje kad model prestane da se poboljsava na validacionom skupu, sto sprecava overfitting."</p>
+</div>
+
+<h3>SVM (Support Vector Machine)</h3>
+
+<span class="tag tag-paper">RAD</span> <small>Delimayanti et al. (2020), sekcija 2.4</small>
+
+<div class="theory">
+  <div class="theory-label">Teorija</div>
+  <p>SVM trazi hiperravni koja maksimalno razdvaja klase. <strong>RBF kernel</strong> (Radial Basis Function) mapira podatke u visedimenzionalni prostor gde su linearno razdvojivi. Parametar <strong>C</strong> kontrolise koliko su dopustena odstupanja — veci C = stroza granica, manja tolerancija na greske.</p>
+  <p>Delimayanti koristi SVM sa RBF kernelom kao glavni klasifikator. Prednost SVM-a: radi dobro kad je broj ficera velik u odnosu na broj uzoraka (sto je slucaj sa FFT ficerima).</p>
+</div>
+
+<div class="code-block">
+  <div class="code-ref">05-Klasifikacija: SVM</div>
+  <code>SVC(kernel='rbf', C=10, gamma='scale', random_state=42)</code>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Sta je RBF kernel?</div>
+  <p>"RBF kernel meri slicnost izmedju dva uzorka kao funkciju rastojanja. Podatke koji nisu linearno razdvojivi u originalnom prostoru mapira u visi prostor gde jesu. Parametar gamma kontrolise 'sirina' kernela — koristim 'scale' sto znaci da se automatski postavlja na 1/(n_ficera * var)."</p>
+</div>
+
+<h3>Random Forest</h3>
+
+<span class="tag tag-paper">RAD</span> <small>Delimayanti: za feature selection; ovde i kao klasifikator</small>
+
+<div class="theory">
+  <div class="theory-label">Teorija</div>
+  <p>Ansambl od 200 stabala odlucivanja. Svako stablo se trenira na <strong>bootstrap uzorku</strong> (nasumicni podskup sa ponavljanjem) i koristi nasumicni podskup ficera u svakom cvoru. Konacna predikcija je <strong>glasanje vecine</strong>. Ovo smanjuje varijansu i overfitting u odnosu na pojedinacno stablo.</p>
+</div>
+
+<div class="code-block">
+  <div class="code-ref">05-Klasifikacija: RF</div>
+  <code>RandomForestClassifier(n_estimators=200, max_depth=30, random_state=42, n_jobs=-1)</code>
+</div>
+
+<h3>Eksperimenti: 3 klasifikatora &times; 3 skupa ficera = 9 kombinacija</h3>
+
+<div class="code-block">
+  <div class="code-ref">05-Klasifikacija: petlja za sve eksperimente</div>
+  <code>for naziv_ficera, (X_tr, X_te) in skupovi_ficera.items():<br>
+  &nbsp;&nbsp;for naziv_modela, model in klasifikatori.items():<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;model_kopija = clone(model)  # svezia kopija modela<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;model_kopija.fit(X_tr, y_train)<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;y_pred = model_kopija.predict(X_te)</code>
+</div>
+
+<p><code>clone(model)</code> pravi novu kopiju modela sa istim parametrima. Koristi se da svaki eksperiment krece od nule, a ne da nastavlja od prethodnog treniranja.</p>
+
+<h3>Evaluacione metrike</h3>
+
+<span class="tag tag-course">VEZBE</span> <span class="tag tag-own">STANDARD</span>
+
+<ul>
+  <li><strong>Accuracy</strong> — procenat tacnih predikcija</li>
+  <li><strong>F1-score (macro)</strong> — harmonijska sredina preciznosti i odziva, usrednjena po klasama bez tezina. Tretira sve klase podjednako, neovisno od broja uzoraka.</li>
+  <li><strong>F1-score (weighted)</strong> — isto, ali tezinskim faktorom po broju uzoraka svake klase</li>
+  <li><strong>Cohen Kappa</strong> — korigovano za slucajno slaganje</li>
+  <li><strong>Confusion matrix</strong> — matrica konfuzije: red = prava klasa, kolona = predikcija</li>
+</ul>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Sta je F1-score?</div>
+  <p>"F1 je harmonijska sredina preciznosti (precision) i odziva (recall). Precision = od svih koje je model proglasio za klasu X, koliko je zaista X. Recall = od svih stvarnih X-ova, koliko je model nasao. F1 balansira oba. Macro F1 racuna F1 za svaku klasu posebno pa usrednji — ne favorizuje veliku klasu."</p>
+</div>
+
+<h3>Redukcija broja klasa</h3>
+
+<span class="tag tag-paper">RAD</span> <small>Delimayanti et al. (2020), Table 2 i 3</small>
+
+<p>Testiramo kako se tacnost menja sa razlicitim brojem klasa — isto kao u Delimayanti Table 3:</p>
+
+<ul>
+  <li><strong>6 klasa:</strong> W, S1, S2, S3, S4, REM (originalno)</li>
+  <li><strong>5 klasa:</strong> Spajamo S3+S4 (ekvivalentno AASM standardu)</li>
+  <li><strong>4 klase:</strong> W, S1+S2, S3+S4, REM</li>
+  <li><strong>3 klase:</strong> W, NREM (sav san bez REM), REM</li>
+  <li><strong>2 klase:</strong> W vs Sleep (budnost vs spavanje)</li>
+</ul>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Zasto radis redukciju klasa?</div>
+  <p>"Delimayanti u radu testira isto (Table 3) i pokazuje da tacnost raste sa smanjenjem broja klasa jer se uklanjaju klase koje se lako mesaju (S3/S4, S1/REM). Mi poredimo nase rezultate sa njegovim za svaki broj klasa. Takodje, S3 i S4 se razlikuju samo po procentu Delta talasa (&gt;50% vs 20–50%), pa ih je i ekspertima tesko razlikovati."</p>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION 8: REZULTATI -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="rezultati">
+<div class="section-number">08</div>
+<h2>Rezultati i poredjenje sa literaturom</h2>
+
+<h3>Svi rezultati (6 klasa)</h3>
+
+<div class="table-wrap">
+<table>
+  <tr><th>#</th><th>Model</th><th>Ficeri</th><th>Accuracy</th><th>F1 (macro)</th><th>Cohen Kappa</th></tr>
+  <tr><td>1</td><td><strong>SVM</strong></td><td><strong>Kombinovani</strong></td><td><strong>0.9474</strong></td><td><strong>0.8152</strong></td><td><strong>0.8886</strong></td></tr>
+  <tr><td>2</td><td>Random Forest</td><td>Kombinovani</td><td>0.9474</td><td>0.8121</td><td>0.8880</td></tr>
+  <tr><td>3</td><td>MLP</td><td>Kombinovani</td><td>0.9425</td><td>0.7892</td><td>0.8783</td></tr>
+  <tr><td>4</td><td>SVM</td><td>FFT</td><td>0.9363</td><td>0.7838</td><td>0.8651</td></tr>
+  <tr><td>5</td><td>MLP</td><td>FFT</td><td>0.9346</td><td>0.7715</td><td>0.8617</td></tr>
+  <tr><td>6</td><td>Random Forest</td><td>RSP</td><td>0.9283</td><td>0.7303</td><td>0.8469</td></tr>
+  <tr><td>7</td><td>SVM</td><td>RSP</td><td>0.9277</td><td>0.7303</td><td>0.8461</td></tr>
+  <tr><td>8</td><td>MLP</td><td>RSP</td><td>0.9272</td><td>0.7295</td><td>0.8451</td></tr>
+  <tr><td>9</td><td>Random Forest</td><td>FFT</td><td>0.9123</td><td>0.6283</td><td>0.8087</td></tr>
+</table>
+</div>
+
+<h3>Poredjenje sa literaturom (6 klasa)</h3>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Metoda</th><th>Accuracy</th></tr>
+  <tr><td>Kerkeni et al. (2005) — MLP + 5 RSP</td><td>76.0%</td></tr>
+  <tr><td>Delimayanti et al. (2020) — SVM + FFT (Pz-Oz)</td><td>90.17%</td></tr>
+  <tr><td>Delimayanti et al. (2020) — SVM + FFT (oba kanala)</td><td>90.77%</td></tr>
+  <tr><td><strong>Nas model — SVM + Kombinovani</strong></td><td><strong>94.74%</strong></td></tr>
+</table>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Ako pitaju: Zasto su tvoji rezultati bolji od literature?</div>
+  <p>"Postoji razlika u setup-u: Delimayanti koristi 61 snimaka sa 10-fold cross-validation, mi koristimo 10 subjekata sa 80/20 split. Manji broj subjekata znaci manje varijabilnosti, pa se model lakse nauci. Poredjenje je okvirno — nije fer 1:1, ali pokazuje da pristup radi. Takodje, kombinovani ficeri (RSP + vremenski) daju vise informacija od samih FFT koeficijenata."</p>
+</div>
+
+<h3>F1-score po klasama (najbolji model)</h3>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Faza</th><th>Precision</th><th>Recall</th><th>F1</th><th>Broj uzoraka</th></tr>
+  <tr><td><strong>W</strong></td><td>0.99</td><td>0.99</td><td><strong>0.99</strong></td><td>3862</td></tr>
+  <tr><td><strong>S1</strong></td><td>0.64</td><td>0.43</td><td><strong>0.52</strong></td><td>153</td></tr>
+  <tr><td><strong>S2</strong></td><td>0.90</td><td>0.91</td><td><strong>0.91</strong></td><td>862</td></tr>
+  <tr><td><strong>S3</strong></td><td>0.77</td><td>0.74</td><td><strong>0.76</strong></td><td>171</td></tr>
+  <tr><td><strong>S4</strong></td><td>0.93</td><td>0.89</td><td><strong>0.91</strong></td><td>126</td></tr>
+  <tr><td><strong>REM</strong></td><td>0.78</td><td>0.85</td><td><strong>0.81</strong></td><td>319</td></tr>
+</table>
+</div>
+
+<p><strong>S1 ima najnizi F1 (0.52)</strong> — ocekivano: najmanje uzoraka (153) i spektralno je slican REM-u i S2. Kerkeni u sekciji 5.2 eksplicitno kaze da S1 nije prepoznat (0% success rate u njihovom eksperimentu) jer je slabo zastupljen i ima slican spektar kao S2 i REM.</p>
+
+<h3>Rezultati po broju klasa</h3>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Broj klasa</th><th>Accuracy</th><th>Cohen Kappa</th></tr>
+  <tr><td>6</td><td>0.9474</td><td>0.8886</td></tr>
+  <tr><td>5</td><td>0.9536</td><td>0.8994</td></tr>
+  <tr><td>4</td><td>0.9602</td><td>0.9044</td></tr>
+  <tr><td>3</td><td>0.9714</td><td>0.9221</td></tr>
+  <tr><td>2</td><td>0.9874</td><td>0.9618</td></tr>
+</table>
+</div>
+
+<p>Trend je isti kao kod Delimayanti (Table 3): tacnost raste sa manjim brojem klasa jer se eliminisu klase koje se mesaju.</p>
+
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION 9: PITANJA -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="pitanja">
+<div class="section-number">09</div>
+<h2>Moguca pitanja na odbrani</h2>
+
+<div class="tip">
+  <div class="tip-label">Zasto si koristio samo EEG, a ne i EOG/EMG?</div>
+  <p>"Oba rada iz literature koriste samo EEG kanale. EOG i EMG bi mogli da poboljsaju rezultate jer REM ima karakteristicne pokrete ociju (EOG) a budnost ima visu misicnu aktivnost (EMG), ali to je van skopa ovog projekta — fokus je na spektralnoj analizi EEG-a."</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Zasto samo 10 subjekata od 42?</div>
+  <p>"Zbog velicine podataka — 10 subjekata vec daje ~27000 epoha i data fajl od ~1.3 GB. Za studentski projekat to je dovoljno za demonstraciju pristupa. Delimayanti koristi svih 42, ali i oni na jednom mestu pokazuju rezultate po pojedinacnim snimcima (Table 4)."</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Zasto nisi koristio cross-validation?</div>
+  <p>"Delimayanti koristi 5-fold i 10-fold cross-validation, mi koristimo jednostavan 80/20 split sa stratifikacijom. Za detaljniju evaluaciju bi trebalo koristiti cross-validation, ali za poredjenje pristupa i ficera, hold-out split je dovoljan. To je i jednostavnije za implementaciju."</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Zasto nisi balansirao dataset (SMOTE itd)?</div>
+  <p>"Delimayanti u zakljucku pominje SMOTE kao moguce unapredjenje. Mi nismo koristili oversampling — rezultati su vec solidni i bez toga. Cohen Kappa nam sluzi da pratimo koliko je model dobar uprkos nebalansiranosti. To je potencijalno unapredjenje za buduci rad."</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Sta je np.trapezoid?</div>
+  <p>"To je trapezna formula za numericki integral — sabira trapeze ispod krive PSD-a u datom frekventnom opsegu. To je ono sto smo radili na vezbama iz numericke integracije. Daje pribliznu vrednost integrala spektralne gustine snage."</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Zasto kombinovani ficeri rade bolje od FFT?</div>
+  <p>"Kombinovani ficeri imaju i spektralne (RSP — koliko snage u kom opsegu) i vremenske informacije (srednja vrednost, varijacija, zero-crossing rate). FFT ficeri sadrze cist spektar, ali bez vremenskih statistika. Kombinacija daje potpuniju sliku signala. Takodje, kombinovani imaju 28D sto je lakse za SVM nego 3000D FFT."</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Sta je zero-crossing rate?</div>
+  <p>"Koliko puta signal prelazi nulu u epohi, podeljeno sa duzinom epohe. Brzi talasi (Alpha, Beta) prelaze nulu cesce od sporih (Delta). Jednostavan vremenski ficer koji indirektno nosi frekventnu informaciju."</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Sta je early_stopping kod MLP?</div>
+  <p>"Tokom treniranja se prati greska na validacionom skupu (10% trening podataka). Kad greska prestane da opada vise iteracija, treniranje se zaustavlja. To sprecava overfitting — model ne uci sum iz podataka."</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Zasto SVM radi bolje od Random Forest na FFT ficerima?</div>
+  <p>"SVM sa RBF kernelom je efikasan kad je broj ficera velik u odnosu na uzorke — radi u visedimenzionalnom prostoru. Random Forest deli prostor pravougaonim granicama (stabla odlucivanja), sto je manje efikasno za 3000D neprekidan prostor. Delimayanti takodje bira SVM iz tog razloga (sekcija 2.4)."</p>
+</div>
+
+<div class="tip">
+  <div class="tip-label">Koja su ogranicenja projekta?</div>
+  <p>"(1) Koristimo 10 od 42 subjekta. (2) Samo EEG kanali bez EOG/EMG. (3) Nismo koristili oversampling za balansiranje klasa. (4) Hold-out evaluacija umesto cross-validation. (5) Nismo radili fine-tuning hiperparametara (GridSearch)."</p>
+</div>
+
+</div>
+
+</div>
